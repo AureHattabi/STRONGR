@@ -258,85 +258,203 @@ input {
 
 <script>
   
-let count = 0;
-let exerciseCount = 0;
-let exercises = [];
+const STORAGE_KEY = "STRONGR_DATA";
+
+let state = {
+  workouts: [],
+  exercises: [],
+  cardio: []
+};
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state.workouts = parsed.workouts || [];
+      state.exercises = parsed.exercises || [];
+      state.cardio = parsed.cardio || [];
+    }
+  } catch (error) {
+    console.error("Chargement impossible", error);
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateDashboard();
+    renderHistory();
+    return true;
+  } catch (error) {
+    alert("Impossible de sauvegarder les données.");
+    return false;
+  }
+}
+
+function updateDashboard() {
+  document.getElementById("sessions").textContent =
+    state.workouts.length;
+
+  document.getElementById("exercises").textContent =
+    state.workouts.reduce(
+      (total, workout) => total + workout.exercises.length, 0
+    );
+}
 
 function showPage(id, button) {
-  document.querySelectorAll('.page').forEach(p => {
-    p.classList.remove('active');
-  });
+  document.querySelectorAll(".page").forEach(page =>
+    page.classList.remove("active")
+  );
 
-  document.getElementById(id).classList.add('active');
+  document.getElementById(id).classList.add("active");
 
-  document.querySelectorAll('nav button').forEach(b => {
-    b.classList.remove('active');
-  });
+  document.querySelectorAll("nav button").forEach(btn =>
+    btn.classList.remove("active")
+  );
 
-  if (button) button.classList.add('active');
+  if (button) button.classList.add("active");
 }
 
 function addExercise() {
-  const name = document.getElementById('exerciseName').value;
-  const sets = document.getElementById('sets').value;
-  const reps = document.getElementById('reps').value;
+  const name = document.getElementById("exerciseName").value.trim();
+  const sets = Number(document.getElementById("sets").value);
+  const reps = Number(document.getElementById("reps").value);
 
-  if (!name || !sets || !reps) {
-    alert('Remplis tous les champs.');
+  if (!name || !Number.isInteger(sets) ||
+      !Number.isInteger(reps) || sets < 1 || reps < 1) {
+    alert("Vérifie les informations de ton exercice.");
     return;
   }
 
-  exercises.push({name, sets, reps});
-  exerciseCount++;
+  state.exercises.push({ name, sets, reps });
+
+  if (!saveData()) {
+    state.exercises.pop();
+    return;
+  }
 
   renderExercises();
 
-  document.getElementById('exerciseName').value = '';
-  document.getElementById('sets').value = '';
-  document.getElementById('reps').value = '';
+  document.getElementById("exerciseName").value = "";
+  document.getElementById("sets").value = "";
+  document.getElementById("reps").value = "";
 }
 
 function renderExercises() {
-  document.getElementById('exerciseList').innerHTML =
-    exercises.map(e =>
-      `<div class="exercise"><strong>${e.name}</strong><br>
-      <small>${e.sets} séries × ${e.reps} répétitions</small></div>`
-    ).join('');
+  const list = document.getElementById("exerciseList");
+  list.replaceChildren();
+
+  if (state.exercises.length === 0) {
+    list.textContent = "Aucun exercice ajouté.";
+    return;
+  }
+
+  state.exercises.forEach(exercise => {
+    const item = document.createElement("div");
+    item.className = "exercise";
+
+    const title = document.createElement("strong");
+    title.textContent = exercise.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      exercise.sets + " séries × " + exercise.reps + " répétitions";
+
+    item.append(title, details);
+    list.appendChild(item);
+  });
 }
 
 function finishWorkout() {
-  if (exercises.length === 0) {
-    alert('Ajoute au moins un exercice.');
+  if (state.exercises.length === 0) {
+    alert("Ajoute au moins un exercice.");
     return;
   }
 
-  count++;
-  document.getElementById('sessions').textContent = count;
-  document.getElementById('exercises').textContent = exerciseCount;
-  document.getElementById('history').textContent =
-    count + ' séance(s) terminée(s).';
+  const workout = {
+    date: new Date().toISOString(),
+    exercises: [...state.exercises]
+  };
 
-  exercises = [];
+  state.workouts.unshift(workout);
+  const previousExercises = state.exercises;
+  state.exercises = [];
+
+  if (!saveData()) {
+    state.workouts.shift();
+    state.exercises = previousExercises;
+    return;
+  }
+
   renderExercises();
-  alert('Séance terminée !');
-  showPage('home');
+  alert("Séance enregistrée !");
+  showPage("home");
 }
 
 function saveCardio() {
-  const distance = document.getElementById('distance').value;
-  const duration = document.getElementById('duration').value;
+  const distance = Number(document.getElementById("distance").value);
+  const duration = Number(document.getElementById("duration").value);
 
-  if (!distance || !duration) {
-    alert('Remplis les deux champs.');
+  if (!Number.isFinite(distance) || distance <= 0 ||
+      !Number.isFinite(duration) || duration <= 0) {
+    alert("Entre une distance et une durée valides.");
     return;
   }
 
-  document.getElementById('cardioResult').textContent =
-    distance + ' km en ' + duration + ' minutes.';
+  state.cardio.unshift({
+    date: new Date().toISOString(),
+    distance,
+    duration
+  });
 
-  document.getElementById('distance').value = '';
-  document.getElementById('duration').value = '';
+  if (!saveData()) {
+    state.cardio.shift();
+    return;
+  }
+
+  document.getElementById("cardioResult").textContent =
+    "Activité enregistrée : " + distance + " km en " +
+    duration + " minutes.";
+
+  document.getElementById("distance").value = "";
+  document.getElementById("duration").value = "";
 }
+
+function renderHistory() {
+  const history = document.getElementById("history");
+  history.replaceChildren();
+
+  const entries = [
+    ...state.workouts.map(w => ({
+      date: w.date,
+      label: "Musculation – " + w.exercises.length + " exercices"
+    })),
+    ...state.cardio.map(c => ({
+      date: c.date,
+      label: "Cardio – " + c.distance + " km"
+    }))
+  ].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  if (entries.length === 0) {
+    history.textContent = "Aucune activité enregistrée.";
+    return;
+  }
+
+  entries.forEach(entry => {
+    const line = document.createElement("p");
+    line.textContent =
+      new Date(entry.date).toLocaleDateString("fr-FR") +
+      " — " + entry.label;
+    history.appendChild(line);
+  });
+}
+
+loadData();
+renderExercises();
+updateDashboard();
+renderHistory();
+
 </script>
 
 </body>
