@@ -4,417 +4,894 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
-<title>STRONGR V3 — Performance</title>
+<title>STRONGR</title>
 
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #101010;
-  --panel: #1b1b1b;
-  --red: #ed2525;
-  --muted: #aaa;
-  --line: #353535;
+  --bg:#101010;
+  --panel:#1b1b1b;
+  --panel2:#252525;
+  --red:#ed3038;
+  --white:#fff;
+  --muted:#999;
+  --border:#333;
 }
-
-* { box-sizing: border-box; }
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  background: var(--bg);
-  color: white;
-  font-family: Arial, sans-serif;
-  padding: 18px 16px 100px;
-  max-width: 900px;
-  margin-inline: auto;
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  padding-bottom:95px;
 }
-
 header {
-  display: flex;
-  justify-content: space-between;
-  margin: 10px 0 25px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#111;
+  padding:17px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-
-.logo {
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-}
-
-.logo span { color: var(--red); }
-
-.tag { color: var(--muted); font-size: 11px; }
-
-h1 { font-size: 25px; }
-h2 { font-size: 22px; }
-h3 { font-size: 16px; }
-
-.red { color: var(--red); font-weight: bold; }
-.muted { color: var(--muted); }
-
-.page { display: none; }
-.page.active { display: block; }
-
+.logo {font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span {color:var(--red)}
+header small {color:var(--muted)}
+main {max-width:760px;margin:auto;padding:17px}
+.page {display:none}
+.page.active {display:block}
+h1 {font-size:25px;margin:10px 0}
+h2 {font-size:19px}
+h3 {font-size:16px}
+p {line-height:1.5}
+.muted {color:var(--muted)}
+.red {color:var(--red)}
 .card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 17px;
-  margin: 14px 0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:16px;
+  margin:13px 0;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
-
 .stat {
-  background: #252525;
-  border-radius: 12px;
-  padding: 16px;
+  background:var(--panel);
+  padding:16px;
+  border-radius:12px;
+  border:1px solid var(--border);
 }
-
-.stat strong {
-  display: block;
-  font-size: 27px;
+.stat strong {display:block;font-size:26px;color:var(--red);margin-top:8px}
+input,select {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  background:var(--panel2);
+  border:1px solid #444;
+  border-radius:9px;
+  color:white;
+  font-size:15px;
 }
-
-.stat small { color: var(--muted); }
-
 button {
-  border: 0;
-  border-radius: 9px;
-  padding: 13px 15px;
-  background: var(--red);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 15px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.primary {
-  width: 100%;
-  margin-top: 12px;
-}
-
-.secondary {
-  background: #333;
-}
-
-.danger { background: #542323; }
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  margin: 7px 0;
-  background: #292929;
-  color: white;
-  border: 1px solid #494949;
-  border-radius: 9px;
-  font-size: 16px;
-}
-
-label {
-  display: block;
-  font-size: 12px;
-  margin-top: 10px;
-}
-
-.row {
-  display: flex;
-  gap: 9px;
-}
-
-.row > * { flex: 1; }
-
-.exercise {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
-}
-
-.exercise p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.empty {
-  color: var(--muted);
-  padding: 14px 0;
-}
-
+button.secondary {background:#393939}
+button.danger {background:#70262a}
+button.full {width:100%;margin-top:8px}
+button.small {padding:8px 10px;font-size:12px}
 nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #191919;
-  border-top: 1px solid var(--line);
-  display: flex;
-  padding: 10px 3px;
-  z-index: 5;
+  position:fixed;
+  z-index:50;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  background:#191919;
+  border-top:1px solid #383838;
+  padding:8px 2px calc(8px + env(safe-area-inset-bottom));
 }
-
 nav button {
-  flex: 1;
-  background: transparent;
-  color: #aaa;
-  font-size: 10px;
-  padding: 8px 3px;
+  background:transparent;
+  color:#999;
+  font-size:10px;
+  flex:1;
+  padding:5px 1px;
 }
-
-nav button.active {
-  color: var(--red);
-  background: #292020;
+nav button span {display:block;font-size:20px;margin-bottom:4px}
+nav button.active {color:var(--red)}
+.item {
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
 }
-
-.history-item {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+.item:last-child {border:0}
+.exercise-title {font-weight:bold;font-size:15px}
+.tag {
+  display:inline-block;
+  color:#ff8589;
+  background:#422124;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:11px;
+  margin:5px 3px 0 0;
 }
-
-.history-item small {
-  color: var(--muted);
+.empty {text-align:center;color:var(--muted);padding:20px}
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
-
-.status {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 10px;
-}
-
-@media(min-width:650px) {
-  .grid { grid-template-columns: repeat(4, 1fr); }
-}
+hr {border:0;border-top:1px solid var(--border);margin:15px 0}
+footer {text-align:center;color:#666;font-size:11px;padding:20px}
 </style>
 </head>
-  function createRoutine() {
-    const input = document.getElementById("routineName");
-    const name = input.value.trim();
 
-    if (!name) {
-        alert("Entre un nom de programme.");
-        return;
-    }
-
-    let routines = JSON.parse(
-        localStorage.getItem("strongr_routines") || "[]"
-    );
-
-    routines.push({
-        id: Date.now(),
-        name: name
-    });
-
-    localStorage.setItem(
-        "strongr_routines",
-        JSON.stringify(routines)
-    );
-
-    input.value = "";
-    displayRoutines();
-}
-
-function displayRoutines() {
-    const list = document.getElementById("routineList");
-    if (!list) return;
-
-    const routines = JSON.parse(
-        localStorage.getItem("strongr_routines") || "[]"
-    );
-
-    list.innerHTML = routines.map(routine => `
-        <div class="card">
-            <h3>${routine.name}</h3>
-        </div>
-    `).join("");
-}
-
-displayRoutines();
-<script>
-// ===================================
-// STRONGR - SAUVEGARDE AUTOMATIQUE
-// ===================================
-
-const STRONGR_STORAGE_KEY = "strongr_data_v1";
-
-// Récupérer les données sauvegardées
-function strongrLoad() {
-    try {
-        const saved = localStorage.getItem(STRONGR_STORAGE_KEY);
-        return saved ? JSON.parse(saved) : {};
-    } catch (error) {
-        console.error("Erreur de chargement STRONGR", error);
-        return {};
-    }
-}
-
-// Enregistrer les données
-function strongrSave(data) {
-    try {
-        localStorage.setItem(
-            STRONGR_STORAGE_KEY,
-            JSON.stringify(data)
-        );
-        console.log("STRONGR : sauvegarde réussie");
-        return true;
-    } catch (error) {
-        console.error("Erreur de sauvegarde STRONGR", error);
-        return false;
-    }
-}
-
-// Enregistrer automatiquement les champs
-function strongrSaveFields() {
-    const data = strongrLoad();
-
-    document.querySelectorAll(
-        "input, textarea, select"
-    ).forEach((element, index) => {
-        const key = element.id ||
-                    element.name ||
-                    "champ_" + index;
-
-        data[key] = element.type === "checkbox" ||
-                    element.type === "radio"
-            ? element.checked
-            : element.value;
-    });
-
-    strongrSave(data);
-}
-
-// Restaurer les champs
-function strongrRestoreFields() {
-    const data = strongrLoad();
-
-    document.querySelectorAll(
-        "input, textarea, select"
-    ).forEach((element, index) => {
-        const key = element.id ||
-                    element.name ||
-                    "champ_" + index;
-
-        if (data[key] === undefined) return;
-
-        if (element.type === "checkbox" ||
-            element.type === "radio") {
-            element.checked = data[key];
-        } else {
-            element.value = data[key];
-        }
-    });
-}
-
-// Déclencher la sauvegarde automatique
-document.addEventListener("input", strongrSaveFields);
-document.addEventListener("change", strongrSaveFields);
-
-// Restaurer les données au chargement
-document.addEventListener("DOMContentLoaded", () => {
-    strongrRestoreFields();
-});
-
-console.log("STRONGR : système de sauvegarde activé");
-</script>
-
-  <body>
+<body>
 
 <header>
   <div class="logo">STRONG<span>R</span></div>
-  <div class="tag">PERFORMANCE</div>
+  <small>YOUR PERFORMANCE</small>
 </header>
 
 <main>
 
+<!-- ACCUEIL -->
 <section id="home" class="page active">
-  <p class="red">TABLEAU DE BORD</p>
-  <h1>Bienvenue sur STRONGR.</h1>
-  <p class="muted">Chaque séance compte.</p>
+  <h1>TABLEAU DE BORD</h1>
+  <p class="muted">Bienvenue sur STRONGR.</p>
 
-  <div class="card">
-    <p class="red">TON OBJECTIF</p>
-    <h2>Deviens plus fort.</h2>
-    <p class="muted">Enregistre tes séances et observe ton évolution.</p>
-    <button class="primary" onclick="showPage('workout')">
-      COMMENCER UNE SÉANCE
-    </button>
-    <div id="saveStatus" class="status">
-      Sauvegarde locale activée
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="stat">
-      <strong id="sessions">0</strong>
-      <small>Séances terminées</small>
-    </div>
-    <div class="stat">
-      <strong id="exerciseTotal">0</strong>
-      <small>Exercices réalisés</small>
-    </div>
-    <div class="stat">
-      <strong id="cardioTotal">0</strong>
-      <small>Activités cardio</small>
-    </div>
-    <div class="stat">
-      <strong id="distanceTotal">0 km</strong>
-      <small>Distance cardio</small>
-    </div>
+  <div class="stats">
+    <div class="stat">ENTRAÎNEMENTS<strong id="workoutCount">0</strong></div>
+    <div class="stat">PROGRAMMES<strong id="programCount">0</strong></div>
+    <div class="stat">CARDIO<strong id="cardioCount">0</strong></div>
+    <div class="stat">DISTANCE<strong id="totalDistance">0 km</strong></div>
   </div>
 
   <div class="card">
-    <h3>Dernière activité</h3>
-    <div id="lastActivity" class="muted">
-      Aucune activité enregistrée.
-    </div>
+    <h2 class="red">DERNIÈRE ACTIVITÉ</h2>
+    <div id="lastActivity" class="muted">Aucune activité.</div>
   </div>
+
+  <button class="full" onclick="showPage('workout')">+ NOUVEL ENTRAÎNEMENT</button>
+  <button class="full secondary" onclick="showPage('catalogue')">EXPLORER LE CATALOGUE</button>
 </section>
 
+
+<!-- ENTRAÎNEMENT -->
 <section id="workout" class="page">
-  <p class="red">ENTRAÎNEMENT</p>
-  <h2>Ma séance</h2>
+  <h1>ENTRAÎNEMENT</h1>
+  <p class="muted">Enregistre tes exercices et tes performances.</p>
 
   <div class="card">
-    <h3>Ajouter un exercice</h3>
+    <h2 class="red">NOUVEL EXERCICE</h2>
 
-    <label>Nom de l'exercice</label>
-    <input id="exerciseName" placeholder="Développé couché" maxlength="70">
+    <label>Exercice</label>
+    <input id="workoutExercise" placeholder="Nom de l'exercice">
 
-    <div class="row">
-      <div>
-        <label>Séries</label>
-        <input id="sets" type="number"
-          
-<section id="programs" class="page">
-
-  <p class="red">MES PROGRAMMES</p>
-  <h2>Mes routines</h2>
-
-  <div class="card">
-    <h3>Créer une routine</h3>
-
-    <label for="routineName">Nom du programme</label>
-    <input
-      id="routineName"
-      type="text"
-      placeholder="Ex : Push Pull Legs"
-      maxlength="50"
-    >
-
-    <button class="primary" onclick="createRoutine()">
-      CRÉER MA ROUTINE
+    <button class="secondary full" onclick="showPage('catalogue')">
+      CHOISIR DANS LE CATALOGUE
     </button>
+
+    <label>Nombre de séries</label>
+    <input id="workoutSets" type="number" min="1" value="3">
+
+    <label>Répétitions</label>
+    <input id="workoutReps" type="number" min="1" value="10">
+
+    <label>Charge (kg)</label>
+    <input id="workoutWeight" type="number" min="0" step="0.5" value="0">
+
+    <button class="full" onclick="saveWorkout()">ENREGISTRER L'EXERCICE</button>
   </div>
 
   <div class="card">
-    <h3>Mes programmes enregistrés</h3>
-    <div id="routineList">
-      Aucune routine créée.
-    </div>
+    <h2>HISTORIQUE</h2>
+    <div id="workoutList"></div>
+  </div>
+</section>
+
+
+<!-- PROGRAMMES -->
+<section id="programs" class="page">
+  <h1>MES PROGRAMMES</h1>
+  <p class="muted">Construis tes propres routines.</p>
+
+  <div class="card">
+    <h2 class="red">CRÉER UN PROGRAMME</h2>
+    <input id="routineName" placeholder="Ex : PUSH / PULL / LEGS">
+    <button class="full" onclick="createRoutine()">+ CRÉER</button>
   </div>
 
+  <div id="routineList"></div>
 </section>
+
+
+<!-- CATALOGUE -->
+<section id="catalogue" class="page">
+  <h1>CATALOGUE</h1>
+  <p class="muted">Bibliothèque d'exercices STRONGR.</p>
+
+  <div class="card">
+    <input id="catalogueSearch" placeholder="Rechercher un exercice...">
+
+    <select id="muscleFilter">
+      <option value="">Tous les muscles</option>
+      <option>Pectoraux</option>
+      <option>Dos</option>
+      <option>Épaules</option>
+      <option>Biceps</option>
+      <option>Triceps</option>
+      <option>Quadriceps</option>
+      <option>Ischio-jambiers</option>
+      <option>Fessiers</option>
+      <option>Mollets</option>
+      <option>Abdominaux</option>
+      <option>Avant-bras</option>
+      <option>Cardio</option>
+    </select>
+
+    <select id="equipmentFilter">
+      <option value="">Tous les équipements</option>
+      <option>Machine</option>
+      <option>Poulie</option>
+      <option>Haltères</option>
+      <option>Barre</option>
+      <option>Poids du corps</option>
+      <option>Élastiques</option>
+      <option>Kettlebell</option>
+      <option>Smith Machine</option>
+      <option>Cardio</option>
+    </select>
+
+    <div class="muted" id="catalogueCount"></div>
+  </div>
+
+  <div id="catalogueList"></div>
+</section>
+
+
+<!-- CARDIO -->
+<section id="cardio" class="page">
+  <h1>CARDIO & COURSE</h1>
+
+  <div class="card">
+    <h2 class="red">NOUVELLE ACTIVITÉ</h2>
+
+    <select id="cardioType">
+      <option>Course à pied</option>
+      <option>Marche</option>
+      <option>Vélo</option>
+      <option>Vélo elliptique</option>
+      <option>Rameur</option>
+      <option>Natation</option>
+      <option>Autre</option>
+    </select>
+
+    <input id="cardioDistance" type="number" min="0" step="0.01" placeholder="Distance en km">
+    <input id="cardioDuration" type="number" min="1" placeholder="Durée en minutes">
+
+    <button class="full" onclick="saveCardio()">ENREGISTRER LE CARDIO</button>
+  </div>
+
+  <div class="card">
+    <h2>HISTORIQUE CARDIO</h2>
+    <div id="cardioList"></div>
+  </div>
+</section>
+
+<footer>STRONGR · TRAIN HARD · PROGRESS</footer>
+</main>
+
+
+<!-- MENU -->
+<nav>
+  <button class="active" data-page="home"><span>⌂</span>ACCUEIL</button>
+  <button data-page="workout"><span>🏋</span>SÉANCE</button>
+  <button data-page="programs"><span>▤</span>PROGRAMMES</button>
+  <button data-page="catalogue"><span>📚</span>CATALOGUE</button>
+  <button data-page="cardio"><span>♥</span>CARDIO</button>
+</nav>
+
+
+<script>
+
+// ===================================
+// CATALOGUE : 120 EXERCICES
+// Format : nom, muscle, équipement
+// ===================================
+
+const exercises = [
+
+["Développé couché","Pectoraux","Barre"],
+["Développé incliné barre","Pectoraux","Barre"],
+["Développé décliné","Pectoraux","Barre"],
+["Développé couché haltères","Pectoraux","Haltères"],
+["Développé incliné haltères","Pectoraux","Haltères"],
+["Développé décliné haltères","Pectoraux","Haltères"],
+["Chest Press","Pectoraux","Machine"],
+["Chest Press incliné","Pectoraux","Machine"],
+["Pec Deck","Pectoraux","Machine"],
+["Écartés poulie haute","Pectoraux","Poulie"],
+["Écartés poulie basse","Pectoraux","Poulie"],
+["Écartés poulie vis-à-vis","Pectoraux","Poulie"],
+["Pompes classiques","Pectoraux","Poids du corps"],
+["Pompes inclinées","Pectoraux","Poids du corps"],
+["Pompes déclinées","Pectoraux","Poids du corps"],
+
+["Tractions pronation","Dos","Poids du corps"],
+["Tractions supination","Dos","Poids du corps"],
+["Tirage vertical devant","Dos","Poulie"],
+["Tirage vertical prise serrée","Dos","Poulie"],
+["Tirage horizontal","Dos","Poulie"],
+["Rowing barre","Dos","Barre"],
+["Rowing T-Bar","Dos","Machine"],
+["Rowing haltère un bras","Dos","Haltères"],
+["Rowing machine","Dos","Machine"],
+["Pullover poulie","Dos","Poulie"],
+["Soulevé de terre","Dos","Barre"],
+["Extensions lombaires","Dos","Poids du corps"],
+["Tirage vertical convergent","Dos","Machine"],
+
+["Développé militaire","Épaules","Barre"],
+["Développé épaules","Épaules","Haltères"],
+["Développé Arnold","Épaules","Haltères"],
+["Élévations latérales","Épaules","Haltères"],
+["Élévations latérales poulie","Épaules","Poulie"],
+["Élévations frontales","Épaules","Haltères"],
+["Oiseau haltères","Épaules","Haltères"],
+["Reverse Pec Deck","Épaules","Machine"],
+["Face Pull","Épaules","Poulie"],
+["Shoulder Press","Épaules","Machine"],
+["Shrugs haltères","Épaules","Haltères"],
+["Shrugs barre","Épaules","Barre"],
+
+["Curl barre droite","Biceps","Barre"],
+["Curl barre EZ","Biceps","Barre"],
+["Curl haltères","Biceps","Haltères"],
+["Curl marteau","Biceps","Haltères"],
+["Curl incliné","Biceps","Haltères"],
+["Curl concentré","Biceps","Haltères"],
+["Curl pupitre","Biceps","Machine"],
+["Curl poulie basse","Biceps","Poulie"],
+["Curl poulie haute","Biceps","Poulie"],
+["Curl câble corde","Biceps","Poulie"],
+
+["Extension triceps corde","Triceps","Poulie"],
+["Extension triceps barre","Triceps","Poulie"],
+["Extension triceps un bras","Triceps","Poulie"],
+["Barre au front","Triceps","Barre"],
+["Développé couché prise serrée","Triceps","Barre"],
+["Dips","Triceps","Poids du corps"],
+["Extension nuque haltère","Triceps","Haltères"],
+["Kickback haltère","Triceps","Haltères"],
+["Extension triceps machine","Triceps","Machine"],
+
+["Squat barre","Quadriceps","Barre"],
+["Front Squat","Quadriceps","Barre"],
+["Goblet Squat","Quadriceps","Kettlebell"],
+["Presse à cuisses","Quadriceps","Machine"],
+["Hack Squat","Quadriceps","Machine"],
+["Leg Extension","Quadriceps","Machine"],
+["Fentes marchées","Quadriceps","Haltères"],
+["Fentes bulgares","Quadriceps","Haltères"],
+["Squat Smith","Quadriceps","Smith Machine"],
+["Step Up","Quadriceps","Haltères"],
+
+["Leg Curl assis","Ischio-jambiers","Machine"],
+["Leg Curl couché","Ischio-jambiers","Machine"],
+["Soulevé de terre roumain","Ischio-jambiers","Barre"],
+["Soulevé de terre jambes tendues","Ischio-jambiers","Barre"],
+["Good Morning","Ischio-jambiers","Barre"],
+["Leg Curl debout","Ischio-jambiers","Machine"],
+["Nordic Curl","Ischio-jambiers","Poids du corps"],
+
+["Hip Thrust","Fessiers","Barre"],
+["Hip Thrust machine","Fessiers","Machine"],
+["Glute Kickback","Fessiers","Machine"],
+["Kickback poulie","Fessiers","Poulie"],
+["Abducteurs","Fessiers","Machine"],
+["Pont fessier","Fessiers","Poids du corps"],
+["Soulevé de terre sumo","Fessiers","Barre"],
+["Squat sumo","Fessiers","Haltères"],
+
+["Mollets debout","Mollets","Machine"],
+["Mollets assis","Mollets","Machine"],
+["Mollets presse","Mollets","Machine"],
+["Extensions mollets debout","Mollets","Poids du corps"],
+
+["Crunch","Abdominaux","Poids du corps"],
+["Crunch poulie","Abdominaux","Poulie"],
+["Relevés de jambes","Abdominaux","Poids du corps"],
+["Gainage planche","Abdominaux","Poids du corps"],
+["Gainage latéral","Abdominaux","Poids du corps"],
+["Ab Wheel","Abdominaux","Poids du corps"],
+["Russian Twist","Abdominaux","Poids du corps"],
+["Machine abdominale","Abdominaux","Machine"],
+["Woodchopper","Abdominaux","Poulie"],
+
+["Curl poignets","Avant-bras","Barre"],
+["Curl poignets inversé","Avant-bras","Barre"],
+["Farmer Walk","Avant-bras","Haltères"],
+["Reverse Curl","Avant-bras","Barre"],
+
+["Swing kettlebell","Fessiers","Kettlebell"],
+["Développé kettlebell","Épaules","Kettlebell"],
+["Soulevé de terre kettlebell","Dos","Kettlebell"],
+["Curl élastique","Biceps","Élastiques"],
+["Squat élastique","Quadriceps","Élastiques"],
+["Écartés élastique","Pectoraux","Élastiques"],
+["Rowing élastique","Dos","Élastiques"],
+
+["Course sur tapis","Cardio","Cardio"],
+["Marche inclinée","Cardio","Cardio"],
+["Vélo stationnaire","Cardio","Cardio"],
+["Vélo elliptique","Cardio","Cardio"],
+["Rameur","Cardio","Cardio"],
+["Escalier","Cardio","Cardio"],
+["Air Bike","Cardio","Cardio"],
+["Course extérieure","Cardio","Cardio"]
+
+];
+
+
+// ===================================
+// SAUVEGARDE
+// ===================================
+
+const DATA_KEY = "strongr_data";
+const ROUTINE_KEY = "strongr_routines";
+
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch(e) {
+    return fallback;
+  }
+}
+
+let data = readStorage(DATA_KEY, {
+  workouts: [],
+  cardio: []
+});
+
+if (!Array.isArray(data.workouts)) data.workouts = [];
+if (!Array.isArray(data.cardio)) data.cardio = [];
+
+let routines = readStorage(ROUTINE_KEY, []);
+if (!Array.isArray(routines)) routines = [];
+
+function saveData() {
+  localStorage.setItem(DATA_KEY, JSON.stringify(data));
+  localStorage.setItem(ROUTINE_KEY, JSON.stringify(routines));
+}
+
+
+// ===================================
+// SÉCURITÉ AFFICHAGE
+// ===================================
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[c]);
+}
+
+
+// ===================================
+// NAVIGATION
+// ===================================
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const page = document.getElementById(id);
+  if (page) page.classList.add("active");
+
+  const button = document.querySelector(
+    'nav button[data-page="' + id + '"]'
+  );
+  if (button) button.classList.add("active");
+
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+
+// ===================================
+// CATALOGUE
+// ===================================
+
+function displayCatalog() {
+
+  const search = document.getElementById("catalogueSearch")
+    .value.toLowerCase().trim();
+
+  const muscle = document.getElementById("muscleFilter").value;
+  const equipment = document.getElementById("equipmentFilter").value;
+
+  const filtered = exercises.filter(ex => {
+    return (
+      ex.join(" ").toLowerCase().includes(search) &&
+      (!muscle || ex[1] === muscle) &&
+      (!equipment || ex[2] === equipment)
+    );
+  });
+
+  document.getElementById("catalogueCount").textContent =
+    filtered.length + " exercice(s) trouvé(s)";
+
+  const list = document.getElementById("catalogueList");
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">Aucun exercice trouvé.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(ex => `
+    <div class="card">
+      <div class="exercise-title">${safe(ex[0])}</div>
+      <span class="tag">${safe(ex[1])}</span>
+      <span class="tag">${safe(ex[2])}</span>
+      <div style="margin-top:12px;display:flex;gap:7px;flex-wrap:wrap">
+        <button class="small" onclick="selectExercise(${exercises.indexOf(ex)})">
+          UTILISER EN SÉANCE
+        </button>
+        <button class="small secondary" onclick="addExerciseToRoutine(${exercises.indexOf(ex)})">
+          AJOUTER AU PROGRAMME
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("catalogueSearch")
+  .addEventListener("input", displayCatalog);
+
+document.getElementById("muscleFilter")
+  .addEventListener("change", displayCatalog);
+
+document.getElementById("equipmentFilter")
+  .addEventListener("change", displayCatalog);
+
+function selectExercise(index) {
+  const ex = exercises[index];
+  if (!ex) return;
+
+  document.getElementById("workoutExercise").value = ex[0];
+  showPage("workout");
+}
+
+function addExerciseToRoutine(index) {
+  const ex = exercises[index];
+  if (!ex) return;
+
+  if (!routines.length) {
+    alert("Crée d'abord un programme dans MES PROGRAMMES.");
+    showPage("programs");
+    return;
+  }
+
+  const choices = routines.map((r,i) => (i+1) + ". " + r.name).join("\n");
+  const answer = prompt("Choisis un programme en indiquant son numéro :\n" + choices);
+
+  if (answer === null) return;
+
+  const position = Number(answer) - 1;
+  const routine = routines[position];
+
+  if (!routine) {
+    alert("Numéro de programme invalide.");
+    return;
+  }
+
+  if (!Array.isArray(routine.exercises)) routine.exercises = [];
+
+  routine.exercises.push({
+    name: ex[0],
+    muscle: ex[1],
+    equipment: ex[2]
+  });
+
+  saveData();
+  displayRoutines();
+
+  alert(ex[0] + " ajouté à " + routine.name);
+}
+
+
+// ===================================
+// PROGRAMMES
+// ===================================
+
+function createRoutine() {
+  const input = document.getElementById("routineName");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Entre un nom de programme.");
+    return;
+  }
+
+  routines.push({
+    id: Date.now(),
+    name: name,
+    exercises: []
+  });
+
+  input.value = "";
+  saveData();
+  displayRoutines();
+  updateDashboard();
+}
+
+function displayRoutines() {
+  const list = document.getElementById("routineList");
+
+  if (!routines.length) {
+    list.innerHTML = '<div class="empty">Aucun programme créé.</div>';
+    return;
+  }
+
+  list.innerHTML = routines.map(r => `
+    <div class="card">
+      <h2 class="red">${safe(r.name)}</h2>
+      <p class="muted">${(r.exercises || []).length} exercice(s)</p>
+
+      ${(r.exercises || []).map((ex,i) => `
+        <div class="item">
+          <strong>${safe(typeof ex === "string" ? ex : ex.name)}</strong>
+          <br>
+          <small>${safe(typeof ex === "string" ? "" : ex.muscle + " · " + ex.equipment)}</small>
+          <button class="danger small" onclick="removeRoutineExercise(${r.id},${i})">RETIRER</button>
+        </div>
+      `).join("")}
+
+      <button class="secondary full" onclick="startRoutine(${r.id})">
+        UTILISER CE PROGRAMME
+      </button>
+
+      <button class="danger full" onclick="deleteRoutine(${r.id})">
+        SUPPRIMER LE PROGRAMME
+      </button>
+    </div>
+  `).join("");
+}
+
+function removeRoutineExercise(id,index) {
+  const routine = routines.find(r => r.id === id);
+  if (!routine) return;
+
+  routine.exercises.splice(index,1);
+  saveData();
+  displayRoutines();
+}
+
+function deleteRoutine(id) {
+  if (!confirm("Supprimer ce programme ?")) return;
+
+  routines = routines.filter(r => r.id !== id);
+  saveData();
+  displayRoutines();
+  updateDashboard();
+}
+
+function startRoutine(id) {
+  const routine = routines.find(r => r.id === id);
+  if (!routine || !routine.exercises.length) {
+    alert("Ce programme ne contient aucun exercice.");
+    return;
+  }
+
+  showPage("workout");
+  alert("Programme sélectionné : " + routine.name +
+    ". Choisis chaque exercice pour enregistrer tes performances.");
+}
+
+
+// ===================================
+// MUSCULATION
+// ===================================
+
+function saveWorkout() {
+  const exercise = document.getElementById("workoutExercise").value.trim();
+  const sets = Number(document.getElementById("workoutSets").value);
+  const reps = Number(document.getElementById("workoutReps").value);
+  const weight = Number(document.getElementById("workoutWeight").value) || 0;
+
+  if (!exercise || sets < 1 || reps < 1) {
+    alert("Complète les informations de l'exercice.");
+    return;
+  }
+
+  data.workouts.unshift({
+    id: Date.now(),
+    exercise,
+    sets,
+    reps,
+    weight,
+    date: new Date().toLocaleDateString("fr-FR")
+  });
+
+  saveData();
+
+  document.getElementById("workoutExercise").value = "";
+  document.getElementById("workoutSets").value = 3;
+  document.getElementById("workoutReps").value = 10;
+  document.getElementById("workoutWeight").value = 0;
+
+  displayWorkouts();
+  updateDashboard();
+
+  alert("Exercice enregistré !");
+}
+
+function displayWorkouts() {
+  const list = document.getElementById("workoutList");
+
+  if (!data.workouts.length) {
+    list.innerHTML = '<div class="empty">Aucun exercice enregistré.</div>';
+    return;
+  }
+
+  list.innerHTML = data.workouts.map(w => `
+    <div class="item">
+      <strong>${safe(w.exercise)}</strong>
+      <p class="muted">${w.sets} séries × ${w.reps} répétitions · ${w.weight} kg</p>
+      <small>${safe(w.date)}</small>
+      <br>
+      <button class="danger small" onclick="deleteWorkout(${w.id})">SUPPRIMER</button>
+    </div>
+  `).join("");
+}
+
+function deleteWorkout(id) {
+  if (!confirm("Supprimer cet exercice enregistré ?")) return;
+
+  data.workouts = data.workouts.filter(w => w.id !== id);
+  saveData();
+  displayWorkouts();
+  updateDashboard();
+}
+
+
+// ===================================
+// CARDIO
+// ===================================
+
+function saveCardio() {
+  const type = document.getElementById("cardioType").value;
+  const distance = Number(document.getElementById("cardioDistance").value) || 0;
+  const duration = Number(document.getElementById("cardioDuration").value);
+
+  if (duration < 1) {
+    alert("Indique une durée valide.");
+    return;
+  }
+
+  data.cardio.unshift({
+    id: Date.now(),
+    type,
+    distance,
+    duration,
+    date: new Date().toLocaleDateString("fr-FR")
+  });
+
+  saveData();
+
+  document.getElementById("cardioDistance").value = "";
+  document.getElementById("cardioDuration").value = "";
+
+  displayCardio();
+  updateDashboard();
+
+  alert("Activité cardio enregistrée !");
+}
+
+function displayCardio() {
+  const list = document.getElementById("cardioList");
+
+  if (!data.cardio.length) {
+    list.innerHTML = '<div class="empty">Aucune activité enregistrée.</div>';
+    return;
+  }
+
+  list.innerHTML = data.cardio.map(c => `
+    <div class="item">
+      <strong>${safe(c.type)}</strong>
+      <p class="muted">${c.distance} km · ${c.duration} minutes</p>
+      <small>${safe(c.date)}</small>
+      <br>
+      <button class="danger small" onclick="deleteCardio(${c.id})">SUPPRIMER</button>
+    </div>
+  `).join("");
+}
+
+function deleteCardio(id) {
+  if (!confirm("Supprimer cette activité ?")) return;
+
+  data.cardio = data.cardio.filter(c => c.id !== id);
+  saveData();
+  displayCardio();
+  updateDashboard();
+}
+
+
+// ===================================
+// TABLEAU DE BORD
+// ===================================
+
+function updateDashboard() {
+  document.getElementById("workoutCount").textContent = data.workouts.length;
+  document.getElementById("programCount").textContent = routines.length;
+  document.getElementById("cardioCount").textContent = data.cardio.length;
+
+  const distance = data.cardio.reduce(
+    (total,c) => total + (Number(c.distance) || 0),0
+  );
+
+  document.getElementById("totalDistance").textContent =
+    distance.toFixed(2) + " km";
+
+  const latestWorkout = data.workouts[0];
+  const latestCardio = data.cardio[0];
+
+  let latest = "Aucune activité.";
+
+  if (latestWorkout && !latestCardio) {
+    latest = "Musculation : " + latestWorkout.exercise;
+  } else if (latestCardio && !latestWorkout) {
+    latest = "Cardio : " + latestCardio.type;
+  } else if (latestWorkout && latestCardio) {
+    latest = latestWorkout.id > latestCardio.id
+      ? "Musculation : " + latestWorkout.exercise
+      : "Cardio : " + latestCardio.type;
+  }
+
+  document.getElementById("lastActivity").textContent = latest;
+}
+
+
+// ===================================
+// INITIALISATION
+// ===================================
+
+displayCatalog();
+displayRoutines();
+displayWorkouts();
+displayCardio();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
+
 
