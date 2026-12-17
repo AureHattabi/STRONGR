@@ -190,6 +190,49 @@ nav button.active {
 }
 </style>
 </head>
+  function createRoutine() {
+    const input = document.getElementById("routineName");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("Entre un nom de programme.");
+        return;
+    }
+
+    let routines = JSON.parse(
+        localStorage.getItem("strongr_routines") || "[]"
+    );
+
+    routines.push({
+        id: Date.now(),
+        name: name
+    });
+
+    localStorage.setItem(
+        "strongr_routines",
+        JSON.stringify(routines)
+    );
+
+    input.value = "";
+    displayRoutines();
+}
+
+function displayRoutines() {
+    const list = document.getElementById("routineList");
+    if (!list) return;
+
+    const routines = JSON.parse(
+        localStorage.getItem("strongr_routines") || "[]"
+    );
+
+    list.innerHTML = routines.map(routine => `
+        <div class="card">
+            <h3>${routine.name}</h3>
+        </div>
+    `).join("");
+}
+
+displayRoutines();
 <script>
 // ===================================
 // STRONGR - SAUVEGARDE AUTOMATIQUE
@@ -344,3 +387,34 @@ console.log("STRONGR : système de sauvegarde activé");
       <div>
         <label>Séries</label>
         <input id="sets" type="number"
+          
+<section id="programs" class="page">
+
+  <p class="red">MES PROGRAMMES</p>
+  <h2>Mes routines</h2>
+
+  <div class="card">
+    <h3>Créer une routine</h3>
+
+    <label for="routineName">Nom du programme</label>
+    <input
+      id="routineName"
+      type="text"
+      placeholder="Ex : Push Pull Legs"
+      maxlength="50"
+    >
+
+    <button class="primary" onclick="createRoutine()">
+      CRÉER MA ROUTINE
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Mes programmes enregistrés</h3>
+    <div id="routineList">
+      Aucune routine créée.
+    </div>
+  </div>
+
+</section>
+
